@@ -1,17 +1,12 @@
-const selectors = require('../../fixtures/selectors')
+import LoginPage from '../../pages/LoginPage'
 
 describe('Login Page', () => {
   beforeEach(() => {
-    cy.visit('https://automationexercise.com/login')
+    LoginPage.visit()
   })
 
   it('logs in with valid credentials', () => {
-    const { emailInput, passwordInput, loginButton } = selectors.login
-
-    cy.get(emailInput).type('Testuser@email.com')
-    cy.get(passwordInput).type('Test1234')
-    cy.get(loginButton).click()
-
+    LoginPage.login('Testuser@email.com', 'Test1234')
     cy.contains('Logged in as').should('be.visible')
   })
 })

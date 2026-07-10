@@ -1,15 +1,12 @@
-const selectors = require('../../fixtures/selectors')
+import ProductPage from '../../pages/ProductPage'
 
 describe('Product Page', () => {
   beforeEach(() => {
-    cy.visit('https://automationexercise.com/products')
+    ProductPage.visit()
   })
 
   it('adds a product to the cart', () => {
-    const { addToCartButton } = selectors.product
-
-    cy.get(addToCartButton).first().click()
-
+    ProductPage.addToCart()
     cy.contains('Your product has been added to cart').should('be.visible')
   })
 })
